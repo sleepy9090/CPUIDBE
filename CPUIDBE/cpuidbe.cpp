@@ -10199,7 +10199,7 @@ extern "C" __declspec(dllexport) int __cdecl GetEAX1EEAX0_7_MaxNumRowsOrCols()
     int cpuInfo[4];
     __cpuidex(cpuInfo, 0x1E, 0);
 
-    unsigned int tmulMaxk = ExtractBits(cpuInfo[0], 0, 7);
+    unsigned int tmulMaxk = ExtractBits(cpuInfo[0], 0, 8);
 
     return tmulMaxk;
 }
@@ -10609,7 +10609,7 @@ extern "C" __declspec(dllexport) char* __cdecl GetEAX00000026EDX()
 
 #pragma endregion
 
-#pragma region EAX=0x00000027: Asymmetric RDT-M (QoS monitoring) enumeration
+#pragma region EAX=0x00000027: Asymmetric RDT-M (QoS monitoring) enumeration - (main)
 
 extern "C" __declspec(dllexport) char* __cdecl GetEAX00000027EAX()
 {
@@ -10629,6 +10629,212 @@ extern "C" __declspec(dllexport) char* __cdecl GetEAX00000027ECX()
 extern "C" __declspec(dllexport) char* __cdecl GetEAX00000027EDX()
 {
     return GetCustom(0x00000027, 0, 3);
+}
+
+/* EAX */
+/* Reserved. */
+extern "C" __declspec(dllexport) int __cdecl GetEAX00000027_EAX0_31_Reserved()
+{
+    int cpuInfo[4];
+    __cpuidex(cpuInfo, 0x00000027, 0x00000000);
+
+    return cpuInfo[0];
+}
+
+/* EBX */
+/* Maximum range (zero-based) of RMID within this physical processor of all types. */
+extern "C" __declspec(dllexport) int __cdecl GetEAX00000027_EBX0_31_MaxRangeOfRMIDWithinThisPhysicalProcessorOfAllTypes()
+{
+    int cpuInfo[4];
+    __cpuidex(cpuInfo, 0x00000027, 0x00000000);
+
+    return cpuInfo[1];
+}
+
+/* ECX */
+/* Reserved. */
+extern "C" __declspec(dllexport) int __cdecl GetEAX00000027_ECX0_31_Reserved()
+{
+    int cpuInfo[4];
+    __cpuidex(cpuInfo, 0x00000027, 0x00000000);
+
+    return cpuInfo[2];
+}
+
+/* EDX */
+/* Reserved. */
+extern "C" __declspec(dllexport) bool __cdecl GetEAX00000027_EDX0_Reserved()
+{
+    int cpuInfo[4];
+    __cpuidex(cpuInfo, 0x00000027, 0x00000000);
+
+    unsigned int reserved = ExtractBits(cpuInfo[3], 0, 1);
+
+    return (bool)reserved;
+}
+
+/* L3 cache QoS monitoring. */
+extern "C" __declspec(dllexport) bool __cdecl GetEAX00000027_EDX1_L3CacheQoSMonitoringIsSupported()
+{
+    int cpuInfo[4];
+    __cpuidex(cpuInfo, 0x00000027, 0x00000000);
+
+    unsigned int l3CacheQoSMonitoringSupported = ExtractBits(cpuInfo[3], 1, 1);
+
+    return (bool)l3CacheQoSMonitoringSupported;
+}
+
+/* Reserved. */
+extern "C" __declspec(dllexport) int __cdecl GetEAX00000027EDX2_31_Reserved()
+{
+    int cpuInfo[4];
+    __cpuidex(cpuInfo, 0x00000027, 0x00000000);
+
+    unsigned int reserved = ExtractBits(cpuInfo[3], 2, 30);
+
+    return reserved;
+}
+
+#pragma endregion
+
+#pragma region EAX=0x00000027: Asymmetric RDT - M(QoS monitoring) enumeration - (L3)
+
+extern "C" __declspec(dllexport) char* __cdecl GetEAX00000027_ECXN_EAX(int n)
+{
+    return GetCustom(0x00000027, n, 0);
+}
+
+extern "C" __declspec(dllexport) char* __cdecl GetEAX00000027_ECXN_EBX(int n)
+{
+    return GetCustom(0x00000027, n, 1);
+}
+
+extern "C" __declspec(dllexport) char* __cdecl GetEAX00000027_ECXN_ECX(int n)
+{
+    return GetCustom(0x00000027, n, 2);
+}
+
+extern "C" __declspec(dllexport) char* __cdecl GetEAX00000027_ECXN_EDX(int n)
+{
+    return GetCustom(0x00000027, n, 3);
+}
+
+/* EAX */
+/* Counter width, offset from 24 bits (if 0, use FMS to pick the width). */
+extern "C" __declspec(dllexport) int __cdecl GetEAX00000027_ECXN_EAX0_7_CounterWidth(int n)
+{
+    int cpuInfo[4];
+    __cpuidex(cpuInfo, 0x00000027, n);
+    unsigned int counterWidth = ExtractBits(cpuInfo[1], 0, 8);
+
+    return counterWidth;
+}
+
+/* Counter bit 61 is overflow bit. */
+extern "C" __declspec(dllexport) bool __cdecl GetEAX00000027_ECXN_EAX8_CounterBit61IsOverflowBit(int n)
+{
+    int cpuInfo[4];
+    __cpuidex(cpuInfo, 0x00000027, n);
+
+    unsigned int counterBit61IsOverflowBit = ExtractBits(cpuInfo[1], 8, 1);
+
+    return (bool)counterBit61IsOverflowBit;
+}
+
+/* Non-CPU agent present, supporting Intel RDT CMT. */
+extern "C" __declspec(dllexport) bool __cdecl GetEAX00000027_ECXN_EAX9_NonCPUAgentPresentSupportingIntelRDTCMT(int n)
+{
+    int cpuInfo[4];
+    __cpuidex(cpuInfo, 0x00000027, n);
+
+    unsigned int nonCPUAgentPresentSupportingIntelRDTCMT = ExtractBits(cpuInfo[1], 9, 1);
+
+    return (bool)nonCPUAgentPresentSupportingIntelRDTCMT;
+}
+
+/* Non-CPU agent present, supporting Intel RDT MBM. */
+extern "C" __declspec(dllexport) bool __cdecl GetEAX00000027_ECXN_EAX10_NonCPUAgentPresentSupportingIntelRDTMBM(int n)
+{
+    int cpuInfo[4];
+    __cpuidex(cpuInfo, 0x00000027, n);
+
+    unsigned int nonCPUAgentPresentSupportingIntelRDTMBM = ExtractBits(cpuInfo[1], 10, 1);
+
+    return (bool)nonCPUAgentPresentSupportingIntelRDTMBM;
+}
+
+/* Reserved. */
+extern "C" __declspec(dllexport) int __cdecl GetEAX00000027_ECXN_EAX11_31_Reserved(int n)
+{
+    int cpuInfo[4];
+    __cpuidex(cpuInfo, 0x00000027, n);
+    unsigned int reserved = ExtractBits(cpuInfo[1], 11, 21);
+
+    return reserved;
+}
+
+/* EBX */
+/* Conversion factor from QM_CTR value to occupancy metric (bytes). */
+extern "C" __declspec(dllexport) int __cdecl GetEAX00000027_EBX0_31_ConversionFactorFromQM_CTRValueToOccupancyMetricBytes(int n)
+{
+    int cpuInfo[4];
+    __cpuidex(cpuInfo, 0x00000027, n);
+
+    return cpuInfo[1];
+}
+
+/* ECX */
+/* Maximum range (zero-based) of RMID within this resource type. */
+extern "C" __declspec(dllexport) int __cdecl GetEAX00000027_ECX0_31_MaxRangeOfRMIDWithinThisResourceType(int n)
+{
+    int cpuInfo[4];
+    __cpuidex(cpuInfo, 0x00000027, n);
+
+    return cpuInfo[2];
+}
+
+/* EDX */
+/* L3 occupancy monitoring. */
+extern "C" __declspec(dllexport) bool __cdecl GetEAX00000027_ECXN_EDX0_L3_OccupancyMonitoringIsSupported(int n)
+{
+    int cpuInfo[4];
+    __cpuidex(cpuInfo, 0x00000027, n);
+
+    unsigned int l3OccupancyMonitoringSupported = ExtractBits(cpuInfo[3], 0, 1);
+
+    return (bool)l3OccupancyMonitoringSupported;
+}
+
+/* L3 total external bandwidth monitoring. */
+extern "C" __declspec(dllexport) bool __cdecl GetEAX00000027_ECXN_EDX1_L3_TotalExternalBandwidthMonitoringIsSupported(int n)
+{
+    int cpuInfo[4];
+    __cpuidex(cpuInfo, 0x00000027, n);
+
+    unsigned int l3TotalExternalBandwidthMonitoringSupported = ExtractBits(cpuInfo[3], 1, 1);
+
+    return (bool)l3TotalExternalBandwidthMonitoringSupported;
+}
+
+/* L3 local external bandwidth monitoring. */
+extern "C" __declspec(dllexport) bool __cdecl GetEAX00000027_ECXN_EDX2_L3_LocalExternalBandwidthMonitoringIsSupported(int n)
+{
+    int cpuInfo[4];
+    __cpuidex(cpuInfo, 0x00000027, n);
+
+    unsigned int l3LocalExternalBandwidthMonitoringSupported = ExtractBits(cpuInfo[3], 2, 1);
+
+    return (bool)l3LocalExternalBandwidthMonitoringSupported;
+}
+
+/* Reserved. */
+extern "C" __declspec(dllexport) int __cdecl GetEAX00000027_ECXN_EDX3_31_Reserved(int n)
+{
+    int cpuInfo[4];
+    __cpuidex(cpuInfo, 0x00000027, n);
+    unsigned int reserved = ExtractBits(cpuInfo[3], 3, 29);
+
+    return reserved;
 }
 
 #pragma endregion
@@ -16640,7 +16846,7 @@ extern "C" __declspec(dllexport) int __cdecl GetEAX80000005EAX0_7_NumberOfInstru
     int cpuInfo[4];
     __cpuidex(cpuInfo, 0x80000005, 0);
 
-    unsigned int numberOfInstructionTLBEntries = ExtractBits(cpuInfo[0], 0, 7);
+    unsigned int numberOfInstructionTLBEntries = ExtractBits(cpuInfo[0], 0, 8);
 
     return numberOfInstructionTLBEntries;
 }
@@ -16651,7 +16857,7 @@ extern "C" __declspec(dllexport) int __cdecl GetEAX80000005EAX8_15_InstructionTL
     int cpuInfo[4];
     __cpuidex(cpuInfo, 0x80000005, 0);
 
-    unsigned int instructionTLBAssociativity = ExtractBits(cpuInfo[0], 8, 15);
+    unsigned int instructionTLBAssociativity = ExtractBits(cpuInfo[0], 8, 8);
 
     return instructionTLBAssociativity;
 }
@@ -16662,7 +16868,7 @@ extern "C" __declspec(dllexport) int __cdecl GetEAX80000005EAX16_23_DataTLBEntri
     int cpuInfo[4];
     __cpuidex(cpuInfo, 0x80000005, 0);
 
-    unsigned int dataTLBEntries = ExtractBits(cpuInfo[0], 16, 23);
+    unsigned int dataTLBEntries = ExtractBits(cpuInfo[0], 16, 8);
 
     return dataTLBEntries;
 }
@@ -16673,7 +16879,7 @@ extern "C" __declspec(dllexport) int __cdecl GetEAX80000005EAX24_31_DataTLBAssoc
     int cpuInfo[4];
     __cpuidex(cpuInfo, 0x80000005, 0);
 
-    unsigned int dataTLBAssociativity = ExtractBits(cpuInfo[0], 24, 31);
+    unsigned int dataTLBAssociativity = ExtractBits(cpuInfo[0], 24, 8);
 
     return dataTLBAssociativity;
 }
@@ -16684,7 +16890,7 @@ extern "C" __declspec(dllexport) int __cdecl GetEAX80000005EBX0_7_NumberOfInstru
     int cpuInfo[4];
     __cpuidex(cpuInfo, 0x80000005, 0);
 
-    unsigned int numberOfInstructionTLBEntries = ExtractBits(cpuInfo[1], 0, 7);
+    unsigned int numberOfInstructionTLBEntries = ExtractBits(cpuInfo[1], 0, 8);
 
     return numberOfInstructionTLBEntries;
 }
@@ -16695,7 +16901,7 @@ extern "C" __declspec(dllexport) int __cdecl GetEAX80000005EBX8_15_InstructionTL
     int cpuInfo[4];
     __cpuidex(cpuInfo, 0x80000005, 0);
 
-    unsigned int instructionTLBAssociativity = ExtractBits(cpuInfo[1], 8, 15);
+    unsigned int instructionTLBAssociativity = ExtractBits(cpuInfo[1], 8, 8);
 
     return instructionTLBAssociativity;
 }
@@ -16706,7 +16912,7 @@ extern "C" __declspec(dllexport) int __cdecl GetEAX80000005EBX16_23_DataTLBEntri
     int cpuInfo[4];
     __cpuidex(cpuInfo, 0x80000005, 0);
 
-    unsigned int dataTLBEntries = ExtractBits(cpuInfo[1], 16, 23);
+    unsigned int dataTLBEntries = ExtractBits(cpuInfo[1], 16, 8);
 
     return dataTLBEntries;
 }
@@ -16717,7 +16923,7 @@ extern "C" __declspec(dllexport) int __cdecl GetEAX80000005EBX24_31_DataTLBAssoc
     int cpuInfo[4];
     __cpuidex(cpuInfo, 0x80000005, 0);
 
-    unsigned int dataTLBAssociativity = ExtractBits(cpuInfo[1], 24, 31);
+    unsigned int dataTLBAssociativity = ExtractBits(cpuInfo[1], 24, 8);
 
     return dataTLBAssociativity;
 }
@@ -16728,7 +16934,7 @@ extern "C" __declspec(dllexport) int __cdecl GetEAX80000005ECX0_7_CacheLineSizeI
     int cpuInfo[4];
     __cpuidex(cpuInfo, 0x80000005, 0);
 
-    unsigned int cacheLineSizeInBytes = ExtractBits(cpuInfo[2], 0, 7);
+    unsigned int cacheLineSizeInBytes = ExtractBits(cpuInfo[2], 0, 8);
 
     return cacheLineSizeInBytes;
 }
@@ -16739,7 +16945,7 @@ extern "C" __declspec(dllexport) int __cdecl GetEAX80000005ECX8_15_NumberOfCache
     int cpuInfo[4];
     __cpuidex(cpuInfo, 0x80000005, 0);
 
-    unsigned int numberOfCacheLinesPerTag = ExtractBits(cpuInfo[2], 8, 15);
+    unsigned int numberOfCacheLinesPerTag = ExtractBits(cpuInfo[2], 8, 8);
 
     return numberOfCacheLinesPerTag;
 }
@@ -16750,7 +16956,7 @@ extern "C" __declspec(dllexport) int __cdecl GetEAX80000005ECX16_23_CacheAssocia
     int cpuInfo[4];
     __cpuidex(cpuInfo, 0x80000005, 0);
 
-    unsigned int cacheAssociativity = ExtractBits(cpuInfo[2], 16, 23);
+    unsigned int cacheAssociativity = ExtractBits(cpuInfo[2], 16, 8);
 
     return cacheAssociativity;
 }
@@ -16761,7 +16967,7 @@ extern "C" __declspec(dllexport) int __cdecl GetEAX80000005ECX24_31_CacheSize()
     int cpuInfo[4];
     __cpuidex(cpuInfo, 0x80000005, 0);
 
-    unsigned int cacheSize = ExtractBits(cpuInfo[2], 24, 31);
+    unsigned int cacheSize = ExtractBits(cpuInfo[2], 24, 8);
 
     return cacheSize;
 }
@@ -16772,7 +16978,7 @@ extern "C" __declspec(dllexport) int __cdecl GetEAX80000005EDX0_7_CacheLineSizeI
     int cpuInfo[4];
     __cpuidex(cpuInfo, 0x80000005, 0);
 
-    unsigned int cacheLineSizeInBytes = ExtractBits(cpuInfo[3], 0, 7);
+    unsigned int cacheLineSizeInBytes = ExtractBits(cpuInfo[3], 0, 8);
 
     return cacheLineSizeInBytes;
 }
@@ -16783,7 +16989,7 @@ extern "C" __declspec(dllexport) int __cdecl GetEAX80000005EDX8_15_NumberOfCache
     int cpuInfo[4];
     __cpuidex(cpuInfo, 0x80000005, 0);
 
-    unsigned int numberOfCacheLinesPerTag = ExtractBits(cpuInfo[3], 8, 15);
+    unsigned int numberOfCacheLinesPerTag = ExtractBits(cpuInfo[3], 8, 8);
 
     return numberOfCacheLinesPerTag;
 }
@@ -16794,7 +17000,7 @@ extern "C" __declspec(dllexport) int __cdecl GetEAX80000005EDX16_23_CacheAssocia
     int cpuInfo[4];
     __cpuidex(cpuInfo, 0x80000005, 0);
 
-    unsigned int cacheAssociativity = ExtractBits(cpuInfo[3], 16, 23);
+    unsigned int cacheAssociativity = ExtractBits(cpuInfo[3], 16, 8);
 
     return cacheAssociativity;
 }
@@ -16805,7 +17011,7 @@ extern "C" __declspec(dllexport) int __cdecl GetEAX80000005EDX24_31_CacheSize()
     int cpuInfo[4];
     __cpuidex(cpuInfo, 0x80000005, 0);
 
-    unsigned int cacheSize = ExtractBits(cpuInfo[3], 24, 31);
+    unsigned int cacheSize = ExtractBits(cpuInfo[3], 24, 8);
 
     return cacheSize;
 }
