@@ -10609,7 +10609,7 @@ extern "C" __declspec(dllexport) char* __cdecl GetEAX00000026EDX()
 
 #pragma endregion
 
-#pragma region EAX=0x00000027: Asymmetric RDT-M (QoS monitoring) enumeration - (main)
+#pragma region EAX=0x00000027, ECX=0x00000000: Asymmetric RDT-M (QoS monitoring) enumeration - (main)
 
 extern "C" __declspec(dllexport) char* __cdecl GetEAX00000027EAX()
 {
@@ -10697,7 +10697,7 @@ extern "C" __declspec(dllexport) int __cdecl GetEAX00000027EDX2_31_Reserved()
 
 #pragma endregion
 
-#pragma region EAX=0x00000027: Asymmetric RDT - M(QoS monitoring) enumeration - (L3)
+#pragma region EAX=0x00000027, ECX=0x0000000N: Asymmetric RDT - M(QoS monitoring) enumeration - (L3)
 
 extern "C" __declspec(dllexport) char* __cdecl GetEAX00000027_ECXN_EAX(int n)
 {
