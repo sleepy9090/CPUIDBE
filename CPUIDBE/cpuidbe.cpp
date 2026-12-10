@@ -10539,6 +10539,99 @@ extern "C" __declspec(dllexport) char* __cdecl GetEAX00000024EDX()
     return GetCustom(0x00000024, 0, 3);
 }
 
+/* Max sub-leaf. */
+extern "C" __declspec(dllexport) int __cdecl GetEAX00000024_EAX0_31_MaxSubLeaf()
+{
+    int cpuInfo[4];
+    __cpuidex(cpuInfo, 0x00000024, 0x00000000);
+
+    return cpuInfo[0];
+}
+
+/* AVX10 version. */
+extern "C" __declspec(dllexport) int __cdecl GetEAX00000024EBX0_7_AVX10Version()
+{
+    int cpuInfo[4];
+    __cpuidex(cpuInfo, 0x00000024, 0x00000000);
+
+    unsigned int avx10Version = ExtractBits(cpuInfo[1], 0, 8);
+
+    return avx10Version;
+}
+
+/* AVX10 version. */
+extern "C" __declspec(dllexport) int __cdecl GetEAX00000024EBX8_15_Reserved()
+{
+    int cpuInfo[4];
+    __cpuidex(cpuInfo, 0x00000024, 0x00000000);
+
+    unsigned int reserved = ExtractBits(cpuInfo[1], 8, 8);
+
+    return reserved;
+}
+
+/* VL128. */
+extern "C" __declspec(dllexport) bool __cdecl GetEAX00000024_EBX16_VL128IsSupported()
+{
+    int cpuInfo[4];
+    __cpuidex(cpuInfo, 0x00000024, 0x00000000);
+
+    unsigned int vl128Supported = ExtractBits(cpuInfo[1], 16, 1);
+
+    return (bool)vl128Supported;
+}
+
+/* VL256. */
+extern "C" __declspec(dllexport) bool __cdecl GetEAX00000024_EBX17_VL256IsSupported()
+{
+    int cpuInfo[4];
+    __cpuidex(cpuInfo, 0x00000024, 0x00000000);
+
+    unsigned int vl256Supported = ExtractBits(cpuInfo[1], 17, 1);
+
+    return (bool)vl256Supported;
+}
+
+/* VL512. */
+extern "C" __declspec(dllexport) bool __cdecl GetEAX00000024_EBX18_VL512IsSupported()
+{
+    int cpuInfo[4];
+    __cpuidex(cpuInfo, 0x00000024, 0x00000000);
+
+    unsigned int vl512Supported = ExtractBits(cpuInfo[1], 18, 1);
+
+    return (bool)vl512Supported;
+}
+
+/* Reserved. */
+extern "C" __declspec(dllexport) int __cdecl GetEAX00000024EBX19_31_Reserved()
+{
+    int cpuInfo[4];
+    __cpuidex(cpuInfo, 0x00000024, 0x00000000);
+
+    unsigned int reserved = ExtractBits(cpuInfo[1], 19, 13);
+
+    return reserved;
+}
+
+/* Reserved. */
+extern "C" __declspec(dllexport) int __cdecl GetEAX00000024_ECX0_31_Reserved()
+{
+    int cpuInfo[4];
+    __cpuidex(cpuInfo, 0x00000024, 0x00000000);
+
+    return cpuInfo[2];
+}
+
+/* Reserved. */
+extern "C" __declspec(dllexport) int __cdecl GetEAX00000024_EDX0_31_Reserved()
+{
+    int cpuInfo[4];
+    __cpuidex(cpuInfo, 0x00000024, 0x00000000);
+
+    return cpuInfo[3];
+}
+
 #pragma endregion
 
 #pragma region EAX=0x00000024, ECX=0x00000001 to n: Discrete AVX10 Features
